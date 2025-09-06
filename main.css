@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+body {
+    font-family: "Poppins", sans-serif;
+    color: #fff;
+}
+.main {
+    position: relative;
+    background: linear-gradient(#111, #222);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.main::before {
+    content: '';
+    position: absolute;
+    width: 900px;
+    height: 900px;
+    background: #f00;
+    clip-path: circle();
+    z-index: 1;
+    bottom: -250px;
+    right: -400px;
+}
+.main .container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    position: relative;
+    z-index: 4;
+}
+.main .container .header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+.main .container .header-nav .logo {
+    text-transform: uppercase;
+    font-size: 32px;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+.main .container .header-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.main .container .header-nav ul li {
+    position: relative;
+    padding: 10px;
+}
+.main .container .header-nav ul li::before {
+    position: absolute;
+    content: '';
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #fff;
+    transition: all .3s;
+}
+.main .container .header-nav ul li:hover::before {
+    width: 100%;
+}
+.main .container .header-nav ul a {
+    color: #fff;
+    text-transform: capitalize;
+    padding-bottom: 10px;
+}
+/* Main Content */
+.main .container .con-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 100px 30px;
+}
+.main .container .con-content .con-txt {
+    width: 40%;
+}
+.main .container .con-content .con-txt h1 {
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    font-size: 40px;
+}
+.main .container .con-content .con-img img {
+    width: 400px;
+    transition: .3s;
+    cursor: pointer;
+}
+.main .container .con-content .con-img img:hover {
+    transform: scale(1.1);
+}
+/* Media */
+/* Mobile */
+@media (max-width: 992px) {
+    .main {
+        padding: 30px;
+    }
+    .main::before {
+        bottom: -150px;
+        right: -600px;
+    }
+    .main .container {
+        padding: 40px 20px 0;
+    }
+    .main .container .header-nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 0;
+    }
+    .main .container .header-nav ul {
+        gap: 15px;
+    }
+    .main .container .con-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 0 0;
+    }
+    .main .container .con-content .con-txt {
+        width: 100%;
+        margin-bottom: 120px;
+    }
+    .main .container .con-content .con-txt h1 {
+        font-size: 30px;
+    }
+    .main .container .con-content .con-img img {
+        width: 220px;
+    }
+}
+/* Plused */
+@media (min-width: 850px) and (max-width: 992px) {
+    .main .container .con-content .con-txt h1 {
+        font-size: 40px;
+    }
+}
+/* Medium & large Screens */
+@media (min-width: 993px) {
+    .main {
+        padding: 30px;
+    }
+}
